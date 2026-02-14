@@ -1,0 +1,399 @@
+:root {
+    --rose: #c41e3a;
+    --rose-light: #e8a0b5;
+    --rose-deep: #8b1538;
+    --cream: #fff8f0;
+    --gold: #b8860b;
+    --chocolate: #2d1810;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a0a0f 0%, #2d1519 30%, #1a0a0f 100%);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--cream);
+    overflow-x: hidden;
+}
+
+/* Floating hearts background */
+.bg-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-hearts::before,
+.bg-hearts::after {
+    content: '♥';
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.08;
+    animation: drift 20s linear infinite;
+}
+
+.bg-hearts::before {
+    left: 10%;
+    top: 20%;
+    color: var(--rose);
+}
+
+.bg-hearts::after {
+    right: 15%;
+    bottom: 30%;
+    animation-delay: -10s;
+    color: var(--rose-light);
+}
+
+@keyframes drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(30px, -30px) rotate(180deg); }
+}
+
+.card {
+    position: relative;
+    max-width: 520px;
+    width: 92%;
+    padding: 2.5rem;
+}
+
+.valentine-content {
+    text-align: center;
+}
+
+.greeting {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--rose-light);
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    color: var(--cream);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.9rem 2rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.btn-yes {
+    background: linear-gradient(145deg, var(--rose), var(--rose-deep));
+    color: var(--cream);
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.5);
+}
+
+.btn-yes:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(196, 30, 58, 0.6);
+}
+
+.btn-no {
+    background: rgba(255, 248, 240, 0.15);
+    color: var(--rose-light);
+    border: 2px solid rgba(232, 160, 181, 0.5);
+    border-radius: 50px;
+    position: relative;
+}
+
+.btn-no:hover {
+    transform: scale(1.03);
+}
+
+/* When no is clicked - yes gets bigger */
+.button-group.yes-highlight .btn-yes {
+    transform: scale(1.3);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(196, 30, 58, 0.6); }
+    50% { box-shadow: 0 8px 35px rgba(196, 30, 58, 0.8); }
+}
+
+/* Letter content */
+.letter-content {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.letter-content.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.valentine-content.hidden {
+    display: none;
+}
+
+.letter-paper {
+    background: linear-gradient(to bottom, #fffbf7 0%, #fff5eb 100%);
+    color: var(--chocolate);
+    padding: 2rem;
+    border-radius: 4px;
+    box-shadow: 
+        0 0 0 1px rgba(139, 21, 56, 0.2),
+        0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 4px 4px 0 0;
+}
+
+.letter-paper h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    color: var(--rose-deep);
+    margin-bottom: 1rem;
+}
+
+.letter-body p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.signature {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--rose-deep);
+    margin-top: 1.5rem;
+}
+
+.date {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ===== Responsive Styles ===== */
+
+/* Tablet and smaller */
+@media (max-width: 768px) {
+    .card {
+        padding: 1.5rem;
+        width: 94%;
+    }
+
+    .greeting {
+        font-size: 1.1rem;
+    }
+
+    h1 {
+        margin-bottom: 1.5rem;
+    }
+
+    .btn {
+        padding: 0.85rem 1.75rem;
+        font-size: 1.15rem;
+    }
+
+    .letter-paper {
+        padding: 1.5rem;
+    }
+
+    .letter-paper h2 {
+        font-size: 1.35rem;
+    }
+
+    .letter-body p {
+        font-size: 1.05rem;
+    }
+
+    .signature {
+        font-size: 1.25rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    body {
+        padding: 1rem 0;
+        align-items: flex-start;
+        padding-top: max(1rem, env(safe-area-inset-top));
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .card {
+        padding: 1.25rem;
+        width: 96%;
+        margin-top: 1rem;
+    }
+
+    .greeting {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+        line-height: 1.3;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 200px;
+        padding: 0.9rem 1.5rem;
+        font-size: 1.1rem;
+        min-height: 44px; /* Touch target */
+    }
+
+    .button-group.yes-highlight .btn-yes {
+        transform: scale(1.15);
+    }
+
+    .letter-paper {
+        padding: 1.25rem;
+        margin: 0 -0.5rem; /* Slight edge bleed for cramped feel */
+    }
+
+    .letter-paper h2 {
+        font-size: 1.25rem;
+    }
+
+    .letter-body p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 0.85rem;
+    }
+
+    .signature {
+        font-size: 1.15rem;
+        margin-top: 1rem;
+    }
+
+    .date {
+        font-size: 0.85rem;
+    }
+
+    .bg-hearts::before,
+    .bg-hearts::after {
+        font-size: 2rem;
+    }
+}
+
+/* Small mobile (very narrow) */
+@media (max-width: 360px) {
+    .greeting {
+        font-size: 0.95rem;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+    }
+
+    .letter-body p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Landscape mobile - ensure content fits */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding: 0.75rem 0;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .greeting {
+        font-size: 0.95rem;
+        margin-bottom: 0.25rem;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .letter-paper {
+        padding: 1rem;
+    }
+
+    .letter-body p {
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Large screens - subtle polish */
+@media (min-width: 1200px) {
+    .card {
+        max-width: 560px;
+        padding: 3rem;
+    }
+
+    h1 {
+        font-size: 2.75rem;
+    }
+}
